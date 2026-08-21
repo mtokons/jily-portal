@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Simple rules for a small internal tool used only by you and your staff.
+    // Anyone who has the site link and knows it exists can read/write data.
+    // This is fine for an internal shop tool not linked publicly, but if you
+    // want real login protection later, switch to Firebase Authentication
+    // and change these rules to require request.auth != null.
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
